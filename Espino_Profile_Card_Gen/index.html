@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Card Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            padding: 20px;
+            gap: 40px;
+        }
+        .container {
+            display: flex;
+            gap: 40px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            flex: 1;
+        }
+        h1, h2, h3 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[type="color"] {
+            width: 50px;
+            height: 30px;
+            padding: 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #profile-card {
+            border: 2px solid #ccc;
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 200px;
+            display: none;
+        }
+        .card-visible {
+            display: block;
+        }
+        #profile-card h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        #profile-card p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        #like-button {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 15px;
+        }
+        #like-count {
+            margin-left: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+        .real-time-preview {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 1px dashed #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="section">
+            <h1>Profile Card Generator</h1>
+            <div class="form-section">
+                <h3>Enter Your Information</h3>
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name">
+                </div>
+                <div class="form-group">
+                    <label for="job-title">Job Title:</label>
+                    <input type="text" id="job-title">
+                </div>
+                <div class="form-group">
+                    <label for="bio">Bio:</label>
+                    <textarea id="bio" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="fav-color">Favorite Color:</label>
+                    <input type="color" id="fav-color">
+                </div>
+                <button id="generate-button">Generate Profile Card</button>
+            </div>
+
+            <hr style="margin: 20px 0;">
+
+            <div class="real-time-preview">
+                <h3>Real Time Preview</h3>
+                <p><strong>Name:</strong> <span id="preview-name"></span></p>
+                <p><strong>Job:</strong> <span id="preview-job"></span></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Profile Card</h2>
+            <div id="profile-card">
+                <h3 id="card-name"></h3>
+                <p id="card-job"></p>
+                <p id="card-bio"></p>
+                
+                <button id="like-button">
+                    <span>❤️</span> Like
+                </button>
+                <p id="like-count">0 likes</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const nameInput = document.getElementById('name');
+        const jobInput = document.getElementById('job-title');
+        const bioInput = document.getElementById('bio');
+        const favColorInput = document.getElementById('fav-color');
+        const generateButton = document.getElementById('generate-button');
+        const likeButton = document.getElementById('like-button');
+        const previewName = document.getElementById('preview-name');
+        const previewJob = document.getElementById('preview-job');
+        const cardName = document.getElementById('card-name');
+        const cardJob = document.getElementById('card-job');
+        const cardBio = document.getElementById('card-bio');
+        const profileCard = document.getElementById('profile-card');
+        const likeCount = document.getElementById('like-count');
+
+        let likes = 0;
+
+        nameInput.addEventListener('input', function() {
+            previewName.textContent = nameInput.value;
+        });
+
+        jobInput.addEventListener('input', function() {
+            previewJob.textContent = jobInput.value;
+        });
+
+        generateButton.addEventListener('click', function(){
+            profileCard.style.display = 'block';
+
+            cardName.textContent = nameInput.value;
+            cardJob.textContent = jobInput.value;
+            cardBio.textContent = bioInput.value;
+            profileCard.style.borderColor = favColorInput.value;
+        });
+
+         likeButton.addEventListener('click', function() {
+            likes = likes === 0 ? 1 : 0;
+            likeCount.textContent = `${likes} likes`;
+        });
+        
+        previewName.textContent = '';
+        previewJob.textContent = '';
+    </script>
+</body>
+</html>
